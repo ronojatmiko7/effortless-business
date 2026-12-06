@@ -62,20 +62,20 @@ button:focus-visible,a:focus-visible{outline:2px solid #C2410C;outline-offset:2p
 </div>
 <script>
 var QS = [
-  { q: 'Berapa omzet tahunan bisnis Anda?', opts: [
-    { t: 'Di bawah Rp5 M', fail: 'omzet' }, { t: 'Rp5–10 M' }, { t: 'Di atas Rp10 M' } ] },
-  { q: 'Masalah apa yang paling mahal di bisnis Anda saat ini?', opts: [
+  { q: 'Berapa omzet tahunan bisnis Anda?', label: 'Omzet', opts: [
+    { t: 'Di bawah Rp5 M', fail: 'omzet' }, { t: 'Rp5–10 M' }, { t: 'Rp10–50 M' }, { t: 'Di atas Rp50 M' } ] },
+  { q: 'Masalah apa yang paling mahal di bisnis Anda saat ini?', label: 'Masalah', opts: [
     { t: 'Order atau delivery sering telat' }, { t: 'Proyek molor dari jadwal' },
     { t: 'Antrian pelanggan panjang' }, { t: 'Tim lembur terus-menerus' },
     { t: 'Rework atau retur tinggi' }, { t: 'Semua keputusan menunggu saya' },
     { t: 'Penawaran dan closing sales lambat' }, { t: 'Lainnya, atau masalah marketing', fail: 'masalah' } ] },
-  { q: 'Apakah Anda punya data 3 bulan terakhir untuk masalah itu?', hint: 'Misalnya jumlah order, lead time, persentase retur, atau jam lembur.', opts: [
+  { q: 'Apakah Anda punya data 3 bulan terakhir untuk masalah itu?', label: 'Data 3 bulan', hint: 'Misalnya jumlah order, lead time, persentase retur, atau jam lembur.', opts: [
     { t: 'Ada dan rapi' }, { t: 'Ada, tapi berantakan' }, { t: 'Tidak ada', fail: 'data' } ] },
-  { q: 'Kalau ditemukan perubahan yang perlu dijalankan, siapa yang bisa memutuskan dalam 1 minggu?', opts: [
+  { q: 'Kalau ditemukan perubahan yang perlu dijalankan, siapa yang bisa memutuskan dalam 1 minggu?', label: 'Pengambil keputusan', opts: [
     { t: 'Saya sendiri' }, { t: 'Saya bersama 1 partner' }, { t: 'Perlu persetujuan banyak pihak', fail: 'keputusan' } ] }
 ];
 var REASONS = {
-  omzet: { text: 'Engagement ini dirancang untuk bisnis beromzet Rp5–10 M per tahun. Buku 13 Titik Kebocoran Bisnis lebih tepat untuk tahap bisnis Anda sekarang.', cta: 'Lihat buku 13 Titik Kebocoran Bisnis', href: '#alternatif' },
+  omzet: { text: 'Engagement ini dirancang untuk bisnis beromzet di atas Rp5 M per tahun. Buku 13 Titik Kebocoran Bisnis lebih tepat untuk tahap bisnis Anda sekarang.', cta: 'Lihat buku 13 Titik Kebocoran Bisnis', href: '#alternatif' },
   masalah: { text: 'Masalah yang Anda pilih ada di luar fokus engagement ini, yaitu operasional, layanan, proyek, dan sales. Konten di Instagram @effortless_business_coach membahas banyak topik bisnis lain.', cta: 'Buka Instagram @effortless_business_coach', href: 'https://www.instagram.com/effortless_business_coach/' },
   data: { text: 'Diagnosis butuh data minimal 2–3 bulan. Saya kirimkan template pencatatan 2 minggu ke WhatsApp Anda. Setelah datanya terkumpul, silakan isi form ini lagi.', cta: 'Kirim template pencatatan ke WhatsApp', href: '#alternatif' },
   keputusan: { text: 'Engagement ini butuh keputusan dalam 1 minggu. Untuk organisasi dengan banyak pemberi persetujuan, program corporate Performa lebih cocok.', cta: 'Lihat program corporate Performa', href: 'https://performa.co.id' }
@@ -83,7 +83,7 @@ var REASONS = {
 var SB_URL = 'https://bervlosjswfmqhxisikn.supabase.co/rest/v1/';
 var SB_KEY = 'sb_publishable_sBZ0HOHgnNFMzG7LU4A0rg_ns6Oumq9';
 // Calendly event for the 45-minute diagnostic call. Name and email are prefilled so the owner does not type them twice.
-var CALENDLY_URL = '';
+var CALENDLY_URL = 'https://calendly.com/performaconsulting/diagnostic-call';
 var lead = {};
 try { lead = JSON.parse(sessionStorage.getItem('ebc_lead') || '{}'); } catch (e) {}
 var saved = false;
@@ -101,7 +101,11 @@ function calendlyLink() {
   var p = new URLSearchParams();
   if (lead.nama) p.set('name', lead.nama);
   if (lead.email) p.set('email', lead.email);
-  if (lead.whatsapp) p.set('a1', lead.whatsapp);
+  // a1 = the event's first question ("anything that will help prepare"): pass WhatsApp + quiz answers so Rono can prepare.
+  var notes = [];
+  if (lead.whatsapp) notes.push('WhatsApp: ' + lead.whatsapp);
+  answers.forEach(function (a, i) { notes.push(QS[i].label + ': ' + QS[i].opts[a].t); });
+  if (notes.length) p.set('a1', notes.join(' | '));
   return CALENDLY_URL + (CALENDLY_URL.indexOf('?') > -1 ? '&' : '?') + p.toString();
 }
 var step = 0, answers = [];

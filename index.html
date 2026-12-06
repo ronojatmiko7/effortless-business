@@ -74,14 +74,38 @@ input:focus{outline:2px solid #C2410C;outline-offset:1px}
 </main>
 </div>
 <script>
-// Lead data is kept in this browser session only. Connect a form backend before driving traffic.
+// Leads are saved to Supabase (insert-only public key; nobody can read leads with it).
+var SB_URL = 'https://bervlosjswfmqhxisikn.supabase.co/rest/v1/';
+var SB_KEY = 'sb_publishable_sBZ0HOHgnNFMzG7LU4A0rg_ns6Oumq9';
+
+function uuid() {
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+    var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+  });
+}
+function utm() {
+  var p = new URLSearchParams(location.search), o = {};
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].forEach(function (k) { if (p.get(k)) o[k] = p.get(k); });
+  try { if (document.referrer) o.referrer = document.referrer.slice(0, 300); } catch (e) {}
+  return o;
+}
+
 document.getElementById('lead').addEventListener('submit', function (e) {
   e.preventDefault();
   var f = e.target;
-  try {
-    sessionStorage.setItem('ebc_lead', JSON.stringify({ nama: f.nama.value, email: f.email.value, whatsapp: f.whatsapp.value }));
-  } catch (err) {}
-  window.location.href = 'quiz.html';
+  var btn = f.querySelector('button[type=submit]');
+  btn.disabled = true; btn.style.opacity = '0.7';
+  var lead = { id: uuid(), nama: f.nama.value.trim(), email: f.email.value.trim(), whatsapp: f.whatsapp.value.trim(), source_url: location.href.slice(0, 2000), utm: utm() };
+  try { sessionStorage.setItem('ebc_lead', JSON.stringify(lead)); } catch (err) {}
+  var go = function () { window.location.href = 'quiz.html'; };
+  var timer = setTimeout(go, 4000); // never keep the visitor waiting on the network
+  fetch(SB_URL + 'ebc_diagnostic_leads', {
+    method: 'POST',
+    keepalive: true,
+    headers: { apikey: SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+    body: JSON.stringify(lead)
+  }).catch(function () {}).finally(function () { clearTimeout(timer); go(); });
 });
 </script>
 </body>

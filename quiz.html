@@ -46,8 +46,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #C2410C;outline-offset:2p
 <div style="width: 52px; height: 52px; border-radius: 999px; background: #FCE9DD; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
 <h1 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 28px; line-height: 1.2; color: #1A1A1A">Bisnis Anda cocok untuk diagnostic call.</h1>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #4A433B">Pilih satu slot 45 menit. Saya membaca jawaban Anda sebelum call, jadi kita langsung masuk ke inti masalah.</p>
-<!-- Replace #jadwal with the Calendly link -->
-<a href="#jadwal" style="height: 52px; border-radius: 10px; background: #C2410C; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px">Pilih jadwal call<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a id="book" href="#jadwal" style="height: 52px; border-radius: 10px; background: #C2410C; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px">Pilih jadwal call<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 <p style="margin: 0; font-size: 13px; color: #5A5248">Hanya 4 slot per minggu.</p>
 </div>
 
@@ -81,6 +80,30 @@ var REASONS = {
   data: { text: 'Diagnosis butuh data minimal 2–3 bulan. Saya kirimkan template pencatatan 2 minggu ke WhatsApp Anda. Setelah datanya terkumpul, silakan isi form ini lagi.', cta: 'Kirim template pencatatan ke WhatsApp', href: '#alternatif' },
   keputusan: { text: 'Engagement ini butuh keputusan dalam 1 minggu. Untuk organisasi dengan banyak pemberi persetujuan, program corporate Performa lebih cocok.', cta: 'Lihat program corporate Performa', href: 'https://performa.co.id' }
 };
+var SB_URL = 'https://bervlosjswfmqhxisikn.supabase.co/rest/v1/';
+var SB_KEY = 'sb_publishable_sBZ0HOHgnNFMzG7LU4A0rg_ns6Oumq9';
+// Calendly event for the 45-minute diagnostic call. Name and email are prefilled so the owner does not type them twice.
+var CALENDLY_URL = '';
+var lead = {};
+try { lead = JSON.parse(sessionStorage.getItem('ebc_lead') || '{}'); } catch (e) {}
+var saved = false;
+function saveQuiz(qualified, failReason) {
+  if (saved) return; saved = true;
+  var body = { lead_id: lead.id || null, answers: answers.map(function (a, i) { return { q: QS[i].q, a: QS[i].opts[a].t }; }), qualified: qualified, fail_reason: failReason || null };
+  fetch(SB_URL + 'ebc_diagnostic_quiz', {
+    method: 'POST', keepalive: true,
+    headers: { apikey: SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+    body: JSON.stringify(body)
+  }).catch(function () {});
+}
+function calendlyLink() {
+  if (!CALENDLY_URL) return null;
+  var p = new URLSearchParams();
+  if (lead.nama) p.set('name', lead.nama);
+  if (lead.email) p.set('email', lead.email);
+  if (lead.whatsapp) p.set('a1', lead.whatsapp);
+  return CALENDLY_URL + (CALENDLY_URL.indexOf('?') > -1 ? '&' : '?') + p.toString();
+}
 var step = 0, answers = [];
 var $ = function (id) { return document.getElementById(id); };
 
@@ -114,8 +137,10 @@ function render() {
   }
   var fails = [];
   for (var i = 0; i < total; i++) { var o = QS[i].opts[answers[i]]; if (o && o.fail) fails.push(o.fail); }
-  try { sessionStorage.setItem('ebc_quiz', JSON.stringify({ answers: answers.map(function (a, i) { return QS[i].opts[a].t; }), qualified: fails.length === 0 })); } catch (err) {}
+  saveQuiz(fails.length === 0, fails[0]);
   if (fails.length === 0) {
+    var link = calendlyLink();
+    if (link) { $('book').href = link; $('book').target = '_blank'; $('book').rel = 'noopener'; }
     $('pass').classList.remove('hidden');
     $('fail').classList.add('hidden');
   } else {
@@ -128,7 +153,7 @@ function render() {
   }
 }
 $('back').onclick = function () { step = Math.max(0, step - 1); render(); };
-$('restart').onclick = function () { step = 0; answers = []; render(); };
+$('restart').onclick = function () { step = 0; answers = []; saved = false; render(); };
 render();
 </script>
 </body>

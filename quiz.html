@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cek kecocokan bisnis · Effortless Business</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF6EE}
+a{color:#B23C0A}a:hover{color:#8A2E07}
+button:focus-visible,a:focus-visible{outline:2px solid #C2410C;outline-offset:2px}
+.opt:hover{border-color:#C2410C !important;background:#FFF8F2 !important}
+.hidden{display:none !important}
+@media (max-width:640px){.card{padding:22px !important}#grid{grid-template-columns:1fr !important}}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; box-sizing: border-box; background: #FAF6EE; color: #1A1A1A; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+<header style="width: 100%; max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
+<a href="index.html" style="text-decoration: none; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.2px"><span style="color: #1A1A1A">Effortless</span><span style="color: #C2410C">Business</span></a>
+<div style="font-size: 14px; color: #5A5248">Cek kecocokan bisnis · sekitar 1 menit</div>
+</header>
+<main style="flex: 1 1 auto; width: 100%; max-width: 760px; margin: 0 auto; box-sizing: border-box; padding: 24px 24px 40px; display: flex; flex-direction: column; justify-content: center">
+<div class="card" style="background: #FFFFFF; border: 1px solid #E6DDCF; border-radius: 16px; box-sizing: border-box; padding: 32px; display: flex; flex-direction: column; gap: 22px">
+
+<div id="quiz" style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; color: #5A5248; min-height: 44px">
+<span id="counter"></span>
+<button type="button" id="back" style="min-height: 44px; padding: 0 4px; border: none; background: none; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; color: #B23C0A; cursor: pointer">← Kembali</button>
+</div>
+<div style="height: 6px; border-radius: 999px; background: #EDE4D6; overflow: hidden">
+<div id="bar" style="height: 100%; border-radius: 999px; background: #C2410C; width: 0%; transition: width .2s"></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 id="question" style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.25; color: #1A1A1A"></h1>
+<p id="hint" style="margin: 0; font-size: 15px; color: #5A5248"></p>
+</div>
+<div id="grid" style="display: grid; gap: 10px"></div>
+</div>
+
+<div id="pass" class="hidden" style="display: flex; flex-direction: column; gap: 16px">
+<div style="width: 52px; height: 52px; border-radius: 999px; background: #FCE9DD; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<h1 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 28px; line-height: 1.2; color: #1A1A1A">Bisnis Anda cocok untuk diagnostic call.</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #4A433B">Pilih satu slot 45 menit. Saya membaca jawaban Anda sebelum call, jadi kita langsung masuk ke inti masalah.</p>
+<!-- Replace #jadwal with the Calendly link -->
+<a href="#jadwal" style="height: 52px; border-radius: 10px; background: #C2410C; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px">Pilih jadwal call<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<p style="margin: 0; font-size: 13px; color: #5A5248">Hanya 4 slot per minggu.</p>
+</div>
+
+<div id="fail" class="hidden" style="display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 26px; line-height: 1.25; color: #1A1A1A">Terima kasih sudah mengisi. Untuk saat ini, call belum akan memberi hasil maksimal bagi bisnis Anda.</h1>
+<p id="failText" style="margin: 0; font-size: 16px; line-height: 1.55; color: #4A433B"></p>
+<a id="failCta" href="#alternatif" style="height: 52px; border-radius: 10px; border: 1px solid #1A1A1A; color: #1A1A1A; text-decoration: none; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 12px"></a>
+<button type="button" id="restart" style="min-height: 44px; border: none; background: none; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; color: #B23C0A; cursor: pointer">Ulangi pertanyaan</button>
+</div>
+
+</div>
+</main>
+</div>
+<script>
+var QS = [
+  { q: 'Berapa omzet tahunan bisnis Anda?', opts: [
+    { t: 'Di bawah Rp5 M', fail: 'omzet' }, { t: 'Rp5–10 M' }, { t: 'Di atas Rp10 M' } ] },
+  { q: 'Masalah apa yang paling mahal di bisnis Anda saat ini?', opts: [
+    { t: 'Order atau delivery sering telat' }, { t: 'Proyek molor dari jadwal' },
+    { t: 'Antrian pelanggan panjang' }, { t: 'Tim lembur terus-menerus' },
+    { t: 'Rework atau retur tinggi' }, { t: 'Semua keputusan menunggu saya' },
+    { t: 'Penawaran dan closing sales lambat' }, { t: 'Lainnya, atau masalah marketing', fail: 'masalah' } ] },
+  { q: 'Apakah Anda punya data 3 bulan terakhir untuk masalah itu?', hint: 'Misalnya jumlah order, lead time, persentase retur, atau jam lembur.', opts: [
+    { t: 'Ada dan rapi' }, { t: 'Ada, tapi berantakan' }, { t: 'Tidak ada', fail: 'data' } ] },
+  { q: 'Kalau ditemukan perubahan yang perlu dijalankan, siapa yang bisa memutuskan dalam 1 minggu?', opts: [
+    { t: 'Saya sendiri' }, { t: 'Saya bersama 1 partner' }, { t: 'Perlu persetujuan banyak pihak', fail: 'keputusan' } ] }
+];
+var REASONS = {
+  omzet: { text: 'Engagement ini dirancang untuk bisnis beromzet Rp5–10 M per tahun. Buku 13 Titik Kebocoran Bisnis lebih tepat untuk tahap bisnis Anda sekarang.', cta: 'Lihat buku 13 Titik Kebocoran Bisnis', href: '#alternatif' },
+  masalah: { text: 'Masalah yang Anda pilih ada di luar fokus engagement ini, yaitu operasional, layanan, proyek, dan sales. Konten di Instagram @effortless_business_coach membahas banyak topik bisnis lain.', cta: 'Buka Instagram @effortless_business_coach', href: 'https://www.instagram.com/effortless_business_coach/' },
+  data: { text: 'Diagnosis butuh data minimal 2–3 bulan. Saya kirimkan template pencatatan 2 minggu ke WhatsApp Anda. Setelah datanya terkumpul, silakan isi form ini lagi.', cta: 'Kirim template pencatatan ke WhatsApp', href: '#alternatif' },
+  keputusan: { text: 'Engagement ini butuh keputusan dalam 1 minggu. Untuk organisasi dengan banyak pemberi persetujuan, program corporate Performa lebih cocok.', cta: 'Lihat program corporate Performa', href: 'https://performa.co.id' }
+};
+var step = 0, answers = [];
+var $ = function (id) { return document.getElementById(id); };
+
+function render() {
+  var total = QS.length;
+  var inQuiz = step < total;
+  $('quiz').classList.toggle('hidden', !inQuiz);
+  if (inQuiz) {
+    var cur = QS[step];
+    $('pass').classList.add('hidden');
+    $('fail').classList.add('hidden');
+    $('counter').textContent = 'Pertanyaan ' + (step + 1) + ' dari ' + total;
+    $('back').classList.toggle('hidden', step === 0);
+    $('bar').style.width = Math.round((step / total) * 100) + '%';
+    $('question').textContent = cur.q;
+    $('hint').textContent = cur.hint || '';
+    $('hint').classList.toggle('hidden', !cur.hint);
+    var grid = $('grid');
+    grid.style.gridTemplateColumns = cur.opts.length > 4 ? 'repeat(2, minmax(0, 1fr))' : 'repeat(1, minmax(0, 1fr))';
+    grid.innerHTML = '';
+    cur.opts.forEach(function (opt, idx) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt';
+      b.textContent = opt.t;
+      b.style.cssText = 'min-height: 54px; box-sizing: border-box; padding: 12px 16px; text-align: left; border: 1px solid #D6CBB9; border-radius: 10px; background: #FFFFFF; font-family: Inter, sans-serif; font-size: 16px; font-weight: 500; color: #1A1A1A; cursor: pointer';
+      b.onclick = function () { answers = answers.slice(0, step); answers[step] = idx; step++; render(); };
+      grid.appendChild(b);
+    });
+    return;
+  }
+  var fails = [];
+  for (var i = 0; i < total; i++) { var o = QS[i].opts[answers[i]]; if (o && o.fail) fails.push(o.fail); }
+  try { sessionStorage.setItem('ebc_quiz', JSON.stringify({ answers: answers.map(function (a, i) { return QS[i].opts[a].t; }), qualified: fails.length === 0 })); } catch (err) {}
+  if (fails.length === 0) {
+    $('pass').classList.remove('hidden');
+    $('fail').classList.add('hidden');
+  } else {
+    var r = REASONS[fails[0]];
+    $('failText').textContent = r.text;
+    $('failCta').textContent = r.cta;
+    $('failCta').href = r.href;
+    $('fail').classList.remove('hidden');
+    $('pass').classList.add('hidden');
+  }
+}
+$('back').onclick = function () { step = Math.max(0, step - 1); render(); };
+$('restart').onclick = function () { step = 0; answers = []; render(); };
+render();
+</script>
+</body>
+</html>

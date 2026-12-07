@@ -16,6 +16,18 @@ input:focus{outline:2px solid #C2410C;outline-offset:1px}
 .cta:hover{background:#A3360A !important;color:#FFFFFF !important}
 @media (max-width:640px){header,main{padding-left:20px !important;padding-right:20px !important}aside{padding:22px !important}}
 </style>
+<!-- Meta Pixel: Effortless Business Coach (dataset 1377499773961301, Performa Consulting ad account) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1377499773961301');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1377499773961301&ev=PageView&noscript=1"></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 <div style="min-height: 100vh; box-sizing: border-box; background: #FAF6EE; color: #1A1A1A; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
@@ -98,6 +110,8 @@ document.getElementById('lead').addEventListener('submit', function (e) {
   btn.disabled = true; btn.style.opacity = '0.7';
   var lead = { id: uuid(), nama: f.nama.value.trim(), email: f.email.value.trim(), whatsapp: f.whatsapp.value.trim(), source_url: location.href.slice(0, 2000), utm: utm() };
   try { sessionStorage.setItem('ebc_lead', JSON.stringify(lead)); } catch (err) {}
+  // Meta Pixel: Lead. eventID = lead id, so a later server-side (CAPI) Lead can be deduplicated.
+  try { fbq('track', 'Lead', { content_name: 'Diagnostic Call TOC' }, { eventID: 'lead-' + lead.id }); } catch (err) {}
   var go = function () { window.location.href = 'quiz.html'; };
   var timer = setTimeout(go, 4000); // never keep the visitor waiting on the network
   fetch(SB_URL + 'ebc_diagnostic_leads', {

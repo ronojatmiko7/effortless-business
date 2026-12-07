@@ -15,6 +15,26 @@ button:focus-visible,a:focus-visible{outline:2px solid #C2410C;outline-offset:2p
 .hidden{display:none !important}
 @media (max-width:640px){.card{padding:22px !important}#grid{grid-template-columns:1fr !important}}
 </style>
+<!-- Meta Pixel: Effortless Business Coach (dataset 1377499773961301, Performa Consulting ad account) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+(function () {
+  var l = {}, m = {};
+  try { l = JSON.parse(sessionStorage.getItem('ebc_lead') || '{}'); } catch (e) {}
+  if (l.email) m.em = l.email.toLowerCase();
+  if (l.whatsapp) { var p = l.whatsapp.replace(/\D/g, ''); if (p.charAt(0) === '0') p = '62' + p.slice(1); if (p) m.ph = p; }
+  if (l.nama) m.fn = l.nama.split(' ')[0].toLowerCase();
+  if (l.id) m.external_id = l.id;
+  fbq('init', '1377499773961301', m);
+})();
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1377499773961301&ev=PageView&noscript=1"></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 <div style="min-height: 100vh; box-sizing: border-box; background: #FAF6EE; color: #1A1A1A; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
@@ -89,6 +109,12 @@ try { lead = JSON.parse(sessionStorage.getItem('ebc_lead') || '{}'); } catch (e)
 var saved = false;
 function saveQuiz(qualified, failReason) {
   if (saved) return; saved = true;
+  // Meta Pixel: qualified owners = CompleteRegistration (optimisation target); the rest = custom event for exclusion audiences.
+  try {
+    var ev = { content_name: 'Diagnostic Call TOC', status: qualified ? 'qualified' : 'not_qualified' };
+    if (qualified) fbq('track', 'CompleteRegistration', ev, { eventID: 'qual-' + (lead.id || '') });
+    else fbq('trackCustom', 'NotQualified', { content_name: ev.content_name, fail_reason: failReason || '' });
+  } catch (e) {}
   var body = { lead_id: lead.id || null, answers: answers.map(function (a, i) { return { q: QS[i].q, a: QS[i].opts[a].t }; }), qualified: qualified, fail_reason: failReason || null };
   fetch(SB_URL + 'ebc_diagnostic_quiz', {
     method: 'POST', keepalive: true,
@@ -156,6 +182,10 @@ function render() {
     $('pass').classList.add('hidden');
   }
 }
+// Meta Pixel: Schedule when a qualified owner opens the Calendly booking page.
+$('book').addEventListener('click', function () {
+  try { fbq('track', 'Schedule', { content_name: 'Diagnostic Call TOC' }, { eventID: 'sched-' + (lead.id || '') }); } catch (e) {}
+});
 $('back').onclick = function () { step = Math.max(0, step - 1); render(); };
 $('restart').onclick = function () { step = 0; answers = []; saved = false; render(); };
 render();
